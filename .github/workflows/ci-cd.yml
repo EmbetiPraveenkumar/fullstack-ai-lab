@@ -21,14 +21,3 @@ jobs:
           pip install pytest
 
       - run: pytest
-
-  deploy:
-    needs: test
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-
-    steps:
-      - name: Deploy to Render
-        env:
-          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
-        run: curl "$RENDER_DEPLOY_HOOK"
